@@ -17,7 +17,7 @@ a floor, not a finish line.
 
 The site shell: public pages, the council finder, council and council-type
 pages from the published results, and sign-in. It opens sign-in only first
-(`SITE_ACCESS=signed-in`): until then only the home page and the pages about
+(`SITE_ACCESS`): `private`, the default, needs sign-in for every page; with `signed-in` only the home page and the pages about
 the service are open to everyone.
 
 ## Run it

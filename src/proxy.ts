@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { auth0 } from '@/lib/auth0'
-import { isOpenPath, siteIsPublic } from '@/lib/access'
+import { isOpenPath, siteAccess } from '@/lib/access'
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
@@ -12,8 +12,9 @@ export async function proxy(request: NextRequest) {
     return authResponse ?? NextResponse.redirect(new URL('/signed-in-only', request.url))
   }
 
+  const access = siteAccess()
   const needsAccount = pathname.startsWith('/account')
-  if ((siteIsPublic() && !needsAccount) || isOpenPath(pathname)) {
+  if ((access === 'public' && !needsAccount) || isOpenPath(pathname, access)) {
     return authResponse ?? NextResponse.next()
   }
 
