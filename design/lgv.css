@@ -1,0 +1,98 @@
+/* LocalGov Vital base styles. Plain CSS, no build step, no web fonts. Class prefix lgv-. */
+body{margin:0;font-family:var(--font-sans);font-size:19px;line-height:28px;background:var(--surface);color:var(--ink)}
+.lgv-page{max-width:var(--page-width);margin:0 auto;padding:0 var(--space-4)}
+.lgv-measure{max-width:var(--measure)}
+.lgv-muted{color:var(--ink-muted)}
+.lgv-num{font-variant-numeric:tabular-nums;text-align:right}
+/* links and focus */
+.lgv-link,.lgv-prose a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.lgv-link:hover,.lgv-prose a:hover{text-decoration-thickness:3px}
+.lgv-link:visited,.lgv-prose a:visited{color:var(--link-visited)}
+:where(a):focus-visible{outline:3px solid transparent;background:var(--focus);color:var(--on-focus);box-shadow:0 -2px var(--focus),0 4px var(--focus);text-decoration:none}
+:where(.lgv-btn,.lgv-input,.lgv-tab,summary,button):focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+/* header and footer */
+.lgv-header{background:var(--brand-deep);color:var(--on-brand-deep);border-bottom:4px solid var(--ink)}
+.lgv-header__bar{display:flex;align-items:center;gap:var(--space-5);min-height:72px;flex-wrap:wrap}
+.lgv-logo{display:flex;align-items:center;gap:var(--space-3);color:inherit;text-decoration:none;font-weight:800;font-size:22px}
+.lgv-logo b{color:inherit;font-weight:800}
+.lgv-logo img{width:auto;height:56px}
+.lgv-nav{display:flex;gap:var(--space-5);margin-left:auto;flex-wrap:wrap}
+.lgv-nav a{color:inherit;font-weight:700;text-decoration:none;padding:var(--space-2) 0;border-bottom:4px solid transparent}
+.lgv-nav a[aria-current]{border-color:var(--on-brand-deep)}
+.lgv-nav a:hover{text-decoration:underline}
+.lgv-strap{font-size:16px;line-height:24px;padding:var(--space-2) 0;border-top:1px solid rgba(11,12,12,.25)}
+.lgv-strap a{color:inherit}
+.lgv-footer{background:var(--brand);color:var(--on-brand);border-top:4px solid var(--ink);font-size:16px;line-height:24px;padding:var(--space-6) 0}
+.lgv-footer__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5)}
+.lgv-footer h2{font-size:16px;margin:0 0 var(--space-2)}
+.lgv-footer a{color:var(--on-brand);font-weight:700}
+.lgv-powered{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--ink-muted)}
+/* buttons */
+.lgv-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-5);font:700 19px/1 var(--font-sans);border:3px solid var(--ink);border-radius:var(--radius-none);background:var(--brand);color:var(--on-brand);box-shadow:-7px 7px 0 -2px var(--surface),-7px 7px 0 1px var(--ink);margin:0 0 8px 8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.lgv-btn:hover{filter:brightness(.95);text-decoration:underline}
+.lgv-btn--secondary{background:var(--surface);color:var(--ink)}
+.lgv-btn--quiet{background:transparent;border-color:transparent;color:var(--link);box-shadow:none;text-decoration:underline}
+/* tags: severity, tier, band */
+.lgv-tag{display:inline-flex;align-items:center;gap:var(--space-1);font:700 14px/20px var(--font-sans);letter-spacing:.02em;padding:2px var(--space-2);border-radius:var(--radius-sm);white-space:nowrap}
+.lgv-tag::before{content:"";width:8px;height:8px;background:currentColor}
+.lgv-tag--critical{color:var(--critical);background:var(--critical-tint)}
+.lgv-tag--serious{color:var(--serious);background:var(--serious-tint)}
+.lgv-tag--moderate{color:var(--moderate);background:var(--moderate-tint)}
+.lgv-tag--minor{color:var(--minor);background:var(--minor-tint)}
+.lgv-tier{font:700 14px/20px var(--font-sans);padding:2px var(--space-2);border:2px solid var(--ink);border-radius:var(--radius-sm);color:var(--ink);background:transparent;white-space:nowrap}
+.lgv-tier--legal{background:var(--tier-legal);border-color:var(--tier-legal);color:var(--on-tier-legal)}
+.lgv-tier--target{border-style:solid}
+.lgv-tier--advisory{border-style:dashed;color:var(--ink-muted);border-color:var(--ink-muted)}
+.lgv-band{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:700}
+.lgv-band::before{content:"";width:14px;height:14px;background:var(--b)}
+.lgv-band--leading{--b:var(--band-leading)}.lgv-band--on-track{--b:var(--band-on-track)}.lgv-band--typical{--b:var(--band-typical)}.lgv-band--needs-work{--b:var(--band-needs-work)}.lgv-band--at-risk{--b:var(--band-at-risk)}
+/* score panel and stat tiles */
+.lgv-score{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-5);align-items:end;padding:var(--space-5);background:var(--surface-alt);border-radius:var(--radius-md);border-top:6px solid var(--brand)}
+.lgv-score__figure{font-size:56px;line-height:60px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.lgv-score__figure small{font-size:19px;color:var(--ink-muted);font-weight:400}
+.lgv-score__bar{grid-column:1/-1;display:flex;height:10px;gap:2px}
+.lgv-score__bar span{flex:var(--w);background:var(--b)}
+.lgv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4)}
+.lgv-tile{padding:var(--space-4) var(--space-5);background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md)}
+.lgv-tile__label{font-size:16px;color:var(--ink-muted);margin:0}
+.lgv-tile__value{font-size:40px;line-height:46px;font-weight:800;margin:var(--space-1) 0;font-variant-numeric:tabular-nums}
+.lgv-delta{font-size:16px;font-weight:700}
+.lgv-delta--better{color:var(--band-leading)}.lgv-delta--worse{color:var(--critical)}
+/* tables */
+.lgv-table{width:100%;border-collapse:collapse;font-size:16px;line-height:24px}
+.lgv-table caption{text-align:left;font-weight:700;font-size:19px;padding-bottom:var(--space-3)}
+.lgv-table th,.lgv-table td{padding:var(--space-3);border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lgv-table thead th{border-bottom:2px solid var(--ink);font-size:16px}
+.lgv-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.lgv-table tbody tr:hover{background:var(--surface-alt)}
+.lgv-rank{font-weight:800;font-variant-numeric:tabular-nums;width:3ch}
+.lgv-spark{width:80px;height:24px;vertical-align:middle}
+.lgv-spark polyline{fill:none;stroke:var(--ink);stroke-width:2}
+/* findings */
+.lgv-finding{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);padding:var(--space-5) 0;border-bottom:1px solid var(--line)}
+.lgv-finding__n{font-size:30px;line-height:36px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.lgv-finding h3{font-size:24px;line-height:30px;margin:0 0 var(--space-2)}
+.lgv-finding__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-2)}
+.lgv-finding__meta{font-size:16px;color:var(--ink-muted);margin:0}
+.lgv-finding__actions{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-3);font-size:16px}
+/* notices */
+.lgv-notice{border-left:0;border-top:6px solid var(--notice);background:var(--surface-alt);padding:var(--space-4) var(--space-5)}
+.lgv-notice--warning{border-top-color:var(--serious)}
+.lgv-notice h2,.lgv-notice summary{font-size:19px;font-weight:700;margin:0}
+.lgv-notice summary{cursor:pointer;min-height:var(--target-min);display:flex;align-items:center}
+.lgv-honest{font-size:16px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:var(--space-3)}
+/* inputs */
+.lgv-input{font:inherit;min-height:var(--target-min);padding:0 var(--space-3);border:2px solid var(--line-strong);border-radius:var(--radius-none);background:var(--surface);color:var(--ink)}
+.lgv-search{display:flex;max-width:32em}.lgv-search .lgv-input{flex:1}.lgv-search .lgv-btn{box-shadow:none}
+/* Drupal insight panel: uses Claro/Gin custom properties when present */
+.lgv-insight{font-size:14px;line-height:20px;border:1px solid var(--line);background:var(--surface)}
+.lgv-insight h4{font-size:14px;margin:0 0 var(--space-2);text-transform:none}
+.lgv-insight section{padding:var(--space-3) var(--space-4);border-top:1px solid var(--line)}
+.lgv-insight .here{background:var(--brand-tint)}
+.lgv-insight ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+.lgv-insight li{display:grid;gap:2px}
+.lgv-insight .lgv-tag{font-size:12px;line-height:16px}
+@media (max-width:640px){.lgv-score__figure{font-size:44px;line-height:48px}body{font-size:17px;line-height:26px}}
+@media print{.lgv-header,.lgv-nav,.lgv-btn{display:none}}
+
+.lgv-hero{background:var(--brand);color:var(--on-brand)}
