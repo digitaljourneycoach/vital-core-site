@@ -1,0 +1,17 @@
+/* Site layout on top of design/lgv.css. Keep it small. */
+.lgv-skip{position:absolute;left:-9999px;top:0;padding:var(--space-3) var(--space-4);background:var(--focus);color:var(--on-focus);font-weight:700;z-index:10}
+.lgv-skip:focus{left:var(--space-4)}
+main{padding:var(--space-6) 0 var(--space-8)}
+main h1{font-size:40px;line-height:46px;margin:0 0 var(--space-4)}
+main h2{font-size:27px;line-height:32px;margin:var(--space-7) 0 var(--space-3)}
+.lgv-hero{padding:var(--space-7) 0}
+.lgv-hero h1{font-size:48px;line-height:52px;margin:0 0 var(--space-4);max-width:18em}
+.lgv-hero p{font-size:22px;line-height:32px;max-width:32em}
+.lgv-hero .lgv-btn{background:#0b0c0c;color:#fae264;border-color:#0b0c0c;box-shadow:-7px 7px 0 -2px #fae264,-7px 7px 0 1px #0b0c0c}
+.lgv-hero .lgv-input{border-color:#0b0c0c}
+.lgv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-5)}
+.lgv-theme{display:none;margin-left:var(--space-4);font:inherit;font-size:16px;background:none;border:2px solid currentColor;color:inherit;min-height:var(--target-min);padding:0 var(--space-3);cursor:pointer}
+.js .lgv-theme{display:inline-block}
+.lgv-breadcrumb{font-size:16px;margin:0 0 var(--space-4)}
+@media (max-width:640px){.lgv-hero h1{font-size:34px;line-height:40px}main h1{font-size:32px;line-height:38px}}
+.lgv-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
