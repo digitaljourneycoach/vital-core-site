@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { changeText, cycleLabel, findCouncils, isHostname, pdfProblems, severe, type DirectoryRow } from './model.ts'
-import { isOpenPath, siteIsPublic } from './access.ts'
+import { isOpenPath, siteAccess, siteIsPublic } from './access.ts'
 
 const row = (name: string, hostname: string, council_type: DirectoryRow['council_type']): DirectoryRow => ({
   name, hostname, council_type, checked: false, cycle: null, access: 'not-scanned', pages_audited: 0, issue_types: null, change: null,
@@ -59,4 +59,15 @@ test('pdfProblems names the most common PDF problems in words', () => {
     { label: 'No document title', count: 1 },
   ])
   assert.deepEqual(pdfProblems(undefined), [])
+})
+
+test('private, the default, opens only the sign-in routes and icons', () => {
+  assert.equal(siteAccess({}), 'private')
+  assert.equal(siteAccess({ SITE_ACCESS: 'nonsense' }), 'private')
+  assert.equal(siteAccess({ SITE_ACCESS: 'signed-in' }), 'signed-in')
+  assert.ok(!isOpenPath('/', 'private'))
+  assert.ok(!isOpenPath('/about', 'private'))
+  assert.ok(isOpenPath('/auth/login', 'private'))
+  assert.ok(isOpenPath('/favicon.svg', 'private'))
+  assert.ok(isOpenPath('/brand/lgv-wordmark.svg', 'private'))
 })

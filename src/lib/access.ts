@@ -1,7 +1,18 @@
 /**
- * Which pages anyone can open while the site is "signed-in" (the restricted
- * launch). Everything else needs a signed-in account. With SITE_ACCESS=public
- * every page is open.
+ * SITE_ACCESS, the three stages of the launch:
+ *   private    every page needs a signed-in account (the default)
+ *   signed-in  the product pages below are open; results need an account
+ *   public     every page is open (the account area still needs one)
+ */
+export type SiteAccess = 'private' | 'signed-in' | 'public'
+
+export function siteAccess(env: Record<string, string | undefined> = process.env): SiteAccess {
+  const value = (env.SITE_ACCESS ?? '').trim()
+  return value === 'public' || value === 'signed-in' ? value : 'private'
+}
+
+/**
+ * Pages anyone can open while the site is "signed-in".
  */
 export const OPEN_PATHS = [
   '/',
@@ -15,11 +26,17 @@ export const OPEN_PATHS = [
   '/signed-in-only',
 ]
 
-export function isOpenPath(pathname: string): boolean {
-  if (OPEN_PATHS.includes(pathname)) return true
-  return pathname.startsWith('/auth/') || pathname.startsWith('/brand/') || /^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(pathname)
+/** Sign-in routes, the brand files and icons: open whatever the stage, so the login can work. */
+export function isAlwaysOpen(pathname: string): boolean {
+  return pathname.startsWith('/auth/') || pathname.startsWith('/brand/') || pathname === '/signed-in-only' || /^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(pathname)
+}
+
+export function isOpenPath(pathname: string, access: SiteAccess = 'signed-in'): boolean {
+  if (isAlwaysOpen(pathname)) return true
+  if (access === 'private') return false
+  return OPEN_PATHS.includes(pathname)
 }
 
 export function siteIsPublic(env: Record<string, string | undefined> = process.env): boolean {
-  return (env.SITE_ACCESS ?? 'signed-in').trim() === 'public'
+  return siteAccess(env) === 'public'
 }
