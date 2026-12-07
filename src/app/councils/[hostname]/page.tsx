@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Honest, IssueTiles, SeverityTag } from '@/components/results'
 import { dataUrl, getCouncil, getDirectory } from '@/lib/data'
-import { COUNCIL_TYPE_LABELS, changeText, cycleLabel, isHostname } from '@/lib/model'
+import { COUNCIL_TYPE_LABELS, changeText, cycleLabel, isHostname, pdfProblems } from '@/lib/model'
 
 type Props = { params: Promise<{ hostname: string }> }
 
@@ -66,6 +66,26 @@ export default async function Council({ params }: Props) {
                 </div>
               </div>
             ))
+          )}
+          {summary.pdfs && summary.pdfs.found > 0 && (
+            <>
+              <h2>PDFs</h2>
+              <p className="lgv-measure">
+                We found {summary.pdfs.found} PDFs on the council&apos;s own website and have checked {summary.pdfs.checked} so far.
+                {summary.pdfs.checked > 0 && ` ${summary.pdfs.passed} passed every automated PDF check; ${summary.pdfs.issues} had at least one problem.`}
+              </p>
+              {pdfProblems(summary.pdfs).length > 0 && (
+                <table className="lgv-table">
+                  <caption className="lgv-vh">Most common PDF problems</caption>
+                  <thead><tr><th scope="col">Problem</th><th scope="col" className="num">PDFs</th></tr></thead>
+                  <tbody>
+                    {pdfProblems(summary.pdfs).map((p) => (
+                      <tr key={p.label}><td>{p.label}</td><td className="num">{p.count}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </>
           )}
           <p style={{ marginTop: 'var(--space-5)' }}>
             Full findings, page by page, are for registered councils. <Link className="lgv-link" href="/register">Register your council</Link>.

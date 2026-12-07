@@ -75,6 +75,44 @@ export interface CouncilSummary {
   access: Access
   issue_types: IssueTypes
   top_rules: TopRule[]
+  pdfs?: PdfCounts
+}
+
+/** The council's own PDFs, checked with pdf-crawler. Never their addresses. */
+export interface PdfCounts {
+  found: number
+  checked: number
+  passed: number
+  issues: number
+  failing_checks: Record<string, number>
+}
+
+/** pdf-crawler's checks, in words. */
+export const PDF_CHECK_LABELS: Record<string, string> = {
+  tagged: 'Not tagged for screen readers',
+  title: 'No document title',
+  language: 'No document language',
+  bookmarks: 'No bookmarks in a long document',
+  taggedContent: 'Content not tagged',
+  figuresAlt: 'Images without alternative text',
+  headings: 'No headings',
+  lists: 'Lists not tagged as lists',
+  tables: 'Tables without headers',
+  forms: 'Form fields without labels',
+  taggedForms: 'Form fields not tagged',
+  taggedAnnotations: 'Links and notes not tagged',
+  emptyText: 'No text: a scanned image',
+  protected: 'Protected against assistive technology',
+}
+
+/** The most common PDF problems, at most `limit`, in words. */
+export function pdfProblems(pdfs: PdfCounts | undefined, limit = 5): { label: string; count: number }[] {
+  if (!pdfs) return []
+  return Object.entries(pdfs.failing_checks ?? {})
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([key, count]) => ({ label: PDF_CHECK_LABELS[key] ?? key, count }))
 }
 
 export function isCouncilType(value: string): value is CouncilType {
