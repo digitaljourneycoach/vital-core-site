@@ -1,7 +1,6 @@
 # Design
 
-The LocalGov Vital design system, copied from the design system artifact
-(https://claude.ai/artifact/EL7Lv26kMxd7F32vQKH7tG) on 7 Dec 2026.
+The LocalGov Vital design system.
 
 - `tokens.json`: colours (light and dark), type, spacing, radius and sizes.
 - `tokens.css`: the tokens as CSS custom properties, generated from `tokens.json`.

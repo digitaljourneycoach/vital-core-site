@@ -16,8 +16,7 @@ a floor, not a finish line.
 ## Status
 
 Phase 0 (accounts, repos and brand). The site itself is built in phase 3 and
-opens sign-in only first. See the build plan:
-https://claude.ai/artifact/U1H7RNKhj6nJtMV4UT6CiN
+opens sign-in only first.
 
 ## What is here
 
@@ -26,20 +25,14 @@ https://claude.ai/artifact/U1H7RNKhj6nJtMV4UT6CiN
 | `design/` | Design tokens and component CSS (yellow and black, after LocalGov Drupal) |
 | `public/brand/` | Logo, marks and module icon |
 | `public/` | Favicons and app icons |
-| `docs/setup.md` | Accounts and settings the service needs |
 | `.env.example` | Environment variables the site will read |
 
-## How the service fits together
+## How it fits together
 
-| Part | Repo | Job |
-|---|---|---|
-| Checker | vital-core (job mode) | Checks one page with a council's settings and returns the record |
-| Runner | coach-train `vital_runner` role | Runs the checker on DJC's servers |
-| Orchestration | journey-station `journey_vital` | Councils, levels, page lists, results, emails, the admin section |
-| Queues | coach-rabbit `workers/vital/` | Scout, pacer, scan and finish workers |
-| AI summaries | coach-engine `vital-summary` step | Local model summaries of what to improve |
-| Website | this repo | Public pages and the council area |
-| Drupal | insight_core, insight_coach, insight_vital | Fix lists inside a council's own Drupal |
+This repository is the public website only. The checks are made by
+[vital-core](https://github.com/mgifford/vital-core) and run on Digital
+Journey Coach's own infrastructure, which is not part of this repository.
+The site reads published results and shows them.
 
 ## Principles
 
