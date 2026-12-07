@@ -15,13 +15,32 @@ a floor, not a finish line.
 
 ## Status
 
-Phase 0 (accounts, repos and brand). The site itself is built in phase 3 and
-opens sign-in only first.
+The site shell: public pages, the council finder, council and council-type
+pages from the published results, and sign-in. It opens sign-in only first
+(`SITE_ACCESS=signed-in`): until then only the home page and the pages about
+the service are open to everyone.
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env.local   # fill in what you have; Auth0 is optional locally
+npm run dev                  # http://localhost:3000
+npm test                     # unit tests (Node's built-in runner)
+npm run build
+```
+
+Without Auth0 settings nobody can sign in, and restricted pages point to
+`/signed-in-only`. Set `SITE_ACCESS=public` to see every page locally.
 
 ## What is here
 
 | Path | What |
 |---|---|
+| `src/app/` | Pages (Next.js App Router) |
+| `src/lib/model.ts` | Shapes of the published results and pure helpers (tested) |
+| `src/lib/data.ts` | Reads published results, cached for an hour |
+| `src/proxy.ts` | Sign-in and the restricted launch |
 | `design/` | Design tokens and component CSS (yellow and black, after LocalGov Drupal) |
 | `public/brand/` | Logo, marks and module icon |
 | `public/` | Favicons and app icons |
