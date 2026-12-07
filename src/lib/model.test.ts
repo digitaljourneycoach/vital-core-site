@@ -40,6 +40,12 @@ test('restricted launch keeps the open pages open', () => {
   assert.ok(!isOpenPath('/account'))
   assert.equal(siteIsPublic({}), false)
   assert.equal(siteIsPublic({ SITE_ACCESS: 'public' }), true)
+  const locked = { SITE_ACCESS: 'private' }
+  assert.ok(!isOpenPath('/', locked))
+  assert.ok(!isOpenPath('/about', locked))
+  assert.ok(isOpenPath('/auth/login', locked))
+  assert.ok(isOpenPath('/favicon.png', locked))
+  assert.equal(siteIsPublic(locked), false)
 })
 
 import { tierFor } from './model.ts'

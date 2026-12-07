@@ -31,7 +31,8 @@ npm run build
 ```
 
 Without Auth0 settings nobody can sign in, and restricted pages point to
-`/signed-in-only`. Set `SITE_ACCESS=public` to see every page locally.
+`/signed-in-only`. Set `SITE_ACCESS=public` to see every page locally, or
+`SITE_ACCESS=private` to require sign-in for every page, the home page included.
 
 ## What is here
 
