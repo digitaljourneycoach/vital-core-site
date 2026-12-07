@@ -128,3 +128,17 @@ export function changeText(change: Change | null): string {
   if (change.difference > 0) return `${n} more Critical or Serious ${types} than ${cycleLabel(change.since)}`
   return `No change since ${cycleLabel(change.since)}`
 }
+
+export type Tier = 'legal' | 'target' | 'advisory'
+export const TIER_LABELS: Record<Tier, string> = {
+  legal: 'Legally required (WCAG 2.1 AA)',
+  target: 'Target (WCAG 2.2 AA)',
+  advisory: 'Best practice',
+}
+
+/** What an axe rule is required to meet, from its tags: PSBAR 2018 baseline WCAG 2.1 AA, target 2.2 AA. */
+export function tierFor(tags: string[]): Tier {
+  if (tags.some((t) => /^wcag(2|21)(a|aa)$/.test(t))) return 'legal'
+  if (tags.some((t) => /^wcag22(a|aa)$/.test(t))) return 'target'
+  return 'advisory'
+}

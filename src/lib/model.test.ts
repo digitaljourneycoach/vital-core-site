@@ -41,3 +41,12 @@ test('restricted launch keeps the open pages open', () => {
   assert.equal(siteIsPublic({}), false)
   assert.equal(siteIsPublic({ SITE_ACCESS: 'public' }), true)
 })
+
+import { tierFor } from './model.ts'
+test('tiers from axe tags', () => {
+  assert.equal(tierFor(['cat.text-alternatives', 'wcag2a', 'wcag111']), 'legal')
+  assert.equal(tierFor(['wcag21aa', 'wcag1410']), 'legal')
+  assert.equal(tierFor(['wcag22aa', 'wcag258']), 'target')
+  assert.equal(tierFor(['best-practice']), 'advisory')
+  assert.equal(tierFor(['wcag2aaa']), 'advisory')
+})

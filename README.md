@@ -40,6 +40,9 @@ Without Auth0 settings nobody can sign in, and restricted pages point to
 | `src/app/` | Pages (Next.js App Router) |
 | `src/lib/model.ts` | Shapes of the published results and pure helpers (tested) |
 | `src/lib/data.ts` | Reads published results, cached for an hour |
+| `src/lib/api.ts` | Accounts: which councils a signed-in person looks after (server only) |
+| `src/lib/private.ts` | Full findings for people allowed to see them (read-only token, server only) |
+| `src/app/account/` | The council area: link your account, emails, full findings |
 | `src/proxy.ts` | Sign-in and the restricted launch |
 | `design/` | Design tokens and component CSS (yellow and black, after LocalGov Drupal) |
 | `public/brand/` | Logo, marks and module icon |

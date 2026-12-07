@@ -11,11 +11,17 @@ export const auth0 = authConfigured
     })
   : null
 
-export async function currentUser(): Promise<{ name?: string; email?: string } | null> {
+export interface User {
+  name?: string
+  email?: string
+  email_verified?: boolean
+}
+
+export async function currentUser(): Promise<User | null> {
   if (!auth0) return null
   try {
     const session = await auth0.getSession()
-    return session?.user ?? null
+    return (session?.user as User | undefined) ?? null
   } catch {
     return null
   }
