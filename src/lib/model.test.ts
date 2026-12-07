@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { changeText, cycleLabel, findCouncils, isHostname, severe, type DirectoryRow } from './model.ts'
+import { changeText, cycleLabel, findCouncils, isHostname, pdfProblems, severe, type DirectoryRow } from './model.ts'
 import { isOpenPath, siteIsPublic } from './access.ts'
 
 const row = (name: string, hostname: string, council_type: DirectoryRow['council_type']): DirectoryRow => ({
@@ -49,4 +49,14 @@ test('tiers from axe tags', () => {
   assert.equal(tierFor(['wcag22aa', 'wcag258']), 'target')
   assert.equal(tierFor(['best-practice']), 'advisory')
   assert.equal(tierFor(['wcag2aaa']), 'advisory')
+})
+
+test('pdfProblems names the most common PDF problems in words', () => {
+  const problems = pdfProblems({ found: 5, checked: 4, passed: 1, issues: 3, failing_checks: { title: 1, tagged: 3, mystery: 2, lists: 0 } })
+  assert.deepEqual(problems, [
+    { label: 'Not tagged for screen readers', count: 3 },
+    { label: 'mystery', count: 2 },
+    { label: 'No document title', count: 1 },
+  ])
+  assert.deepEqual(pdfProblems(undefined), [])
 })
