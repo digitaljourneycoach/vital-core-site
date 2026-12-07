@@ -39,7 +39,7 @@ https://claude.ai/artifact/U1H7RNKhj6nJtMV4UT6CiN
 | Queues | coach-rabbit `workers/vital/` | Scout, pacer, scan and finish workers |
 | AI summaries | coach-engine `vital-summary` step | Local model summaries of what to improve |
 | Website | this repo | Public pages and the council area |
-| Drupal | localgov_insight, localgov_coach, localgov_vital | Fix lists inside a council's own Drupal |
+| Drupal | insight_core, insight_coach, insight_vital | Fix lists inside a council's own Drupal |
 
 ## Principles
 

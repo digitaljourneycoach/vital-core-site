@@ -51,9 +51,9 @@ Turn on CORS for `vital-public` for `GET` from `https://localgovvital.org`.
 
 Create the three projects (sandbox or full), so the names are held:
 
-- `localgov_insight`: framework, report and node edit integration
-- `localgov_coach`: DJC reporting
-- `localgov_vital`: LocalGov Vital findings
+- `insight_core`: framework, report and node edit integration
+- `insight_coach`: DJC reporting
+- `insight_vital`: LocalGov Vital findings
 
 Use `public/brand/drupal-module-icon.png` as the project image.
 
