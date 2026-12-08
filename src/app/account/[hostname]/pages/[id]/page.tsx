@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { SeverityTag } from '@/components/results'
-import { mayRead } from '@/lib/api'
+import { canRead } from '@/lib/api'
 import { currentUser } from '@/lib/auth0'
 import {
   SEVERITIES, SEVERITY_LABELS, TIER_LABELS, dateAtText, issuesFromRecord, isHostname, markerBox, ordinal, pageName,
@@ -20,7 +20,7 @@ export default async function OnePage({ params }: Props) {
   if (!isHostname(hostname) || !/^[a-f0-9]{40}$/.test(id)) notFound()
   const user = await currentUser()
   if (!user?.email) redirect('/signed-in-only')
-  if (!(await mayRead(user.email, hostname))) redirect('/account')
+  if (!(await canRead(user, hostname))) redirect('/account')
 
   const index = await getPageIndex(hostname)
   const page = index?.page_list.find((p) => p.id === id)

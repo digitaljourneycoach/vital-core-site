@@ -1,4 +1,6 @@
 import 'server-only'
+import { isAdmin } from './access'
+import type { User } from './auth0'
 
 /**
  * The accounts API: which councils a signed-in person looks after. Called
@@ -46,4 +48,11 @@ export async function setEmails(email: string, hostname: string, emails: string)
 
 export async function mayRead(email: string, hostname: string): Promise<boolean> {
   return (await post<{ allowed: boolean }>('may-read', { email, hostname }))?.allowed === true
+}
+
+/** Whether this signed-in person may read a council's full findings: an admin, or a linked member. */
+export async function canRead(user: User | null, hostname: string): Promise<boolean> {
+  if (!user?.email) return false
+  if (isAdmin(user)) return true
+  return mayRead(user.email, hostname)
 }

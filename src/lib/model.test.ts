@@ -165,3 +165,13 @@ test('found most often: most pages first, five at most', async () => {
   const r = (rule: string, pages: number) => ({ rule, impact: 'serious' as const, help: rule, help_url: '', tags: [], pages })
   assert.deepEqual(mostOften([r('a', 3), r('b', 9), r('c', 9), r('d', 1), r('e', 2), r('f', 5)]).map((x) => x.rule), ['b', 'c', 'f', 'a', 'e'])
 })
+
+test('admins: a verified email on ADMIN_EMAILS, any case', async () => {
+  const { adminEmails, isAdmin } = await import('./access.ts')
+  assert.deepEqual(adminEmails(' a@x.org, B@Y.org  c '), ['a@x.org', 'b@y.org'])
+  assert.equal(isAdmin({ email: 'B@y.org', email_verified: true }, 'a@x.org,b@y.org'), true)
+  assert.equal(isAdmin({ email: 'b@y.org', email_verified: false }, 'b@y.org'), false)
+  assert.equal(isAdmin({ email: 'z@y.org', email_verified: true }, 'b@y.org'), false)
+  assert.equal(isAdmin(null, 'b@y.org'), false)
+  assert.equal(isAdmin({ email: 'b@y.org', email_verified: true }, ''), false)
+})

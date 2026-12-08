@@ -67,3 +67,4 @@ code.lgv-code{display:block;font-family:var(--font-mono);font-size:14px;line-hei
 .lgv-pill--fixed{background:color-mix(in srgb,var(--band-leading) 16%,var(--surface));color:var(--band-leading)}
 .lgv-pill--first{color:var(--ink);border:1px dashed var(--ink)}
 .lgv-pill--same{color:var(--ink-muted);border:1px solid var(--line)}
+.lgv-columns{columns:16rem;column-gap:var(--space-5);padding-left:1.2em;margin-top:var(--space-3)}.lgv-columns li{break-inside:avoid;margin-bottom:4px}

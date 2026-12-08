@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { apiConfigured, memberships } from '@/lib/api'
+import { isAdmin } from '@/lib/access'
 import { currentUser } from '@/lib/auth0'
-import { getDirectory } from '@/lib/data'
+import { getDirectory, getProgress } from '@/lib/data'
+import { fmt, typeText, whenText } from '@/lib/model'
 import { chooseEmails, claimCouncil } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -27,8 +29,14 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const user = await currentUser()
   if (!user) redirect('/signed-in-only')
   const { asked, saved } = await searchParams
-  const [councils, directory] = await Promise.all([user.email ? memberships(user.email) : [], getDirectory()])
+  const admin = isAdmin(user)
+  const [councils, directory, progress] = await Promise.all([
+    user.email ? memberships(user.email) : [],
+    getDirectory(),
+    admin ? getProgress() : null,
+  ])
   const linked = new Set(councils.map((c) => c.hostname))
+  const checked = [...(progress?.council_list ?? [])].filter((c) => c.pages > 0).sort((a, b) => a.name.localeCompare(b.name))
 
   return (
     <div className="lgv-measure">
@@ -37,6 +45,43 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       {asked && ASKED[asked] && <p className="lgv-notice" role="status">{ASKED[asked]}</p>}
       {saved && <p className="lgv-notice" role="status">Saved.</p>}
       {!apiConfigured && <p className="lgv-notice lgv-notice--warning">Accounts are not switched on yet.</p>}
+
+      {admin && (
+        <section aria-labelledby="every-council">
+          <h2 id="every-council">Every council</h2>
+          <p className="lgv-muted">You can read every council’s full findings because your account is on the admin list.</p>
+          {checked.length ? (
+              <table className="lgv-table">
+                <caption className="lgv-vh">Councils with pages checked, by name</caption>
+                <thead>
+                  <tr><th scope="col">Council</th><th scope="col">Type</th><th scope="col" className="num">Pages checked</th><th scope="col">Last check</th></tr>
+                </thead>
+                <tbody>
+                  {checked.map((c) => (
+                    <tr key={c.hostname}>
+                      <td><Link className="lgv-link" href={`/account/${c.hostname}`}>{c.name}</Link></td>
+                      <td>{typeText(c)}</td>
+                      <td className="num">{fmt(c.pages)}</td>
+                      <td>{whenText(c.last_checked)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+          ) : (
+            <p>No council has pages checked yet.</p>
+          )}
+          {(directory?.councils.length ?? 0) > 0 && (
+            <details style={{ marginTop: 'var(--space-4)' }}>
+              <summary>All councils in the register ({fmt(directory!.councils.length)})</summary>
+              <ul className="lgv-columns">
+                {directory!.councils.map((c) => (
+                  <li key={c.hostname}><Link className="lgv-link" href={`/account/${c.hostname}`}>{c.name}</Link></li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
 
       {councils.length > 0 && (
         <>

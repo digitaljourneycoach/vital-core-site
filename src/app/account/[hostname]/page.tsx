@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { PagesWithTiles, ProgressPanel } from '@/components/progress'
 import { Honest, SeverityTag } from '@/components/results'
-import { mayRead } from '@/lib/api'
+import { canRead } from '@/lib/api'
 import { currentUser } from '@/lib/auth0'
 import { getDirectory } from '@/lib/data'
 import {
@@ -27,7 +27,7 @@ export default async function EveryPage({ params, searchParams }: Props) {
   if (!isHostname(hostname)) notFound()
   const user = await currentUser()
   if (!user?.email) redirect('/signed-in-only')
-  if (!(await mayRead(user.email, hostname))) redirect('/account')
+  if (!(await canRead(user, hostname))) redirect('/account')
 
   const query = await searchParams
   const show: PageFilter = isPageFilter(query.show) ? query.show : 'all'
