@@ -8,7 +8,7 @@ import { currentUser } from '@/lib/auth0'
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_BASE_URL || 'https://localgovvital.org'),
   title: { default: 'LocalGov Vital', template: '%s | LocalGov Vital' },
-  description: 'Monthly automated accessibility checks of UK council websites, with the rules in public.',
+  description: 'Automated accessibility checks of UK council websites, all the time, with the rules in public.',
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico' }], apple: '/apple-touch-icon.png' },
   robots: process.env.SITE_ACCESS === 'public' ? undefined : { index: false, follow: false },
 }
@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="lgv-footer__cols">
               <div>
                 <h2>LocalGov Vital</h2>
-                <p>Monthly automated accessibility checks for UK councils. A floor, not a finish line.</p>
+                <p>Automated accessibility checks for UK councils, all the time. A floor, not a finish line.</p>
               </div>
               <div>
                 <h2>About</h2>

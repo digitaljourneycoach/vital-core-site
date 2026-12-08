@@ -1,6 +1,6 @@
 import 'server-only'
 import { AwsClient } from 'aws4fetch'
-import type { Severity } from './model'
+import type { PageIndex, Severity } from './model'
 
 /** Full findings, read with a read-only token. Only for people mayRead() allows. */
 const endpoint = (process.env.VITAL_PRIVATE_R2_ENDPOINT || '').replace(/\/$/, '')
@@ -58,3 +58,22 @@ async function get<T>(key: string): Promise<T | null> {
 
 export const getFindings = (hostname: string) => get<Findings>(`councils/${hostname}/latest.json`)
 export const getSummary = (hostname: string) => get<Summary>(`summaries/${hostname}/latest.json`)
+export const getPageIndex = (hostname: string) => get<PageIndex>(`councils/${hostname}/pages.json`)
+
+/** A page record or screenshot, only under the council's own keys. */
+const ownKey = (hostname: string, key: string, prefix: 'pages' | 'shots') =>
+  key.startsWith(`${prefix}/${hostname}/`) && !key.includes('..')
+
+export async function getPageRecord(hostname: string, key: string): Promise<unknown | null> {
+  return ownKey(hostname, key, 'pages') ? get<unknown>(key) : null
+}
+
+export async function getScreenshot(hostname: string, key: string): Promise<ArrayBuffer | null> {
+  if (!client || !ownKey(hostname, key, 'shots')) return null
+  try {
+    const res = await client.fetch(`${endpoint}/${bucket}/${key}`, { cache: 'no-store' } as RequestInit)
+    return res.ok ? await res.arrayBuffer() : null
+  } catch {
+    return null
+  }
+}
