@@ -159,3 +159,9 @@ test('marker boxes sit over the screenshot, or not at all', () => {
 test('ordinals', () => {
   assert.deepEqual([1, 2, 3, 4, 11, 12, 22].map(ordinal), ['1st', '2nd', '3rd', '4th', '11th', '12th', '22nd'])
 })
+
+test('found most often: most pages first, five at most', async () => {
+  const { mostOften } = await import('./model.ts')
+  const r = (rule: string, pages: number) => ({ rule, impact: 'serious' as const, help: rule, help_url: '', tags: [], pages })
+  assert.deepEqual(mostOften([r('a', 3), r('b', 9), r('c', 9), r('d', 1), r('e', 2), r('f', 5)]).map((x) => x.rule), ['b', 'c', 'f', 'a', 'e'])
+})

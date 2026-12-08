@@ -479,3 +479,8 @@ export function ordinal(n: number): string {
   const s = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'
   return `${n}${s}`
 }
+
+/** The issue types on the most pages, most first (never a ranking of councils). */
+export function mostOften(rules: ProgressRule[], limit = 5): ProgressRule[] {
+  return [...rules].sort((a, b) => b.pages - a.pages || a.rule.localeCompare(b.rule)).slice(0, limit)
+}

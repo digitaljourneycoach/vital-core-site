@@ -8,7 +8,7 @@ import { currentUser } from '@/lib/auth0'
 import { getDirectory } from '@/lib/data'
 import {
   PAGE_FILTERS, SEVERITIES, SEVERITY_LABELS, TIER_LABELS, changeLabel, filterCounts, filterPages, fmt, isHostname,
-  isPageFilter, pageName, tierFor, typeText, whenText, type PageFilter, type ProgressRule,
+  isPageFilter, pageName, tierFor, typeText, whenText, type PageChange, type PageFilter, type ProgressRule,
 } from '@/lib/model'
 import { getPageIndex, getSummary } from '@/lib/private'
 
@@ -114,17 +114,24 @@ export default async function EveryPage({ params, searchParams }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {shown.map((p) => (
-                  <tr key={p.id}>
-                    <td>
-                      <Link className="lgv-link" href={`${base}/pages/${p.id}`}>{pageName(p)}</Link>
-                      {p.title && p.path !== '/' && <><br /><span className="lgv-muted" style={{ fontSize: 14 }}>{p.path}</span></>}
-                    </td>
-                    <td className="lgv-when">{whenText(p.checked)}</td>
-                    {SEVERITIES.map((s) => <td className="num" key={s}>{p.counts[s]}</td>)}
-                    <td>{changeLabel(p.change)}</td>
-                  </tr>
-                ))}
+                {shown.map((p) => {
+                  const worst = p.counts.critical ? 'critical' : p.counts.serious ? 'serious' : ''
+                  return (
+                    <tr key={p.id} className={worst ? `lgv-row--${worst}` : undefined}>
+                      <td>
+                        <Link className="lgv-link" href={`${base}/pages/${p.id}`}>{pageName(p)}</Link>
+                        {p.title && p.path !== '/' && <><br /><span className="lgv-muted" style={{ fontSize: 14 }}>{p.path}</span></>}
+                      </td>
+                      <td className="lgv-when">{whenText(p.checked)}</td>
+                      {SEVERITIES.map((s) => (
+                        <td className="num" key={s}>
+                          {p.counts[s] ? <span className={`lgv-count lgv-count--${s}`}>{p.counts[s]}</span> : <span className="lgv-count--zero" aria-label="0">–</span>}
+                        </td>
+                      ))}
+                      <td><ChangePill change={p.change} /></td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           )}
@@ -147,6 +154,12 @@ export default async function EveryPage({ params, searchParams }: Props) {
       )}
     </>
   )
+}
+
+function ChangePill({ change }: { change: PageChange }) {
+  const kind = change.first ? 'first' : change.new ? 'new' : change.fixed ? 'fixed' : 'same'
+  const mark = kind === 'new' ? '▲ ' : kind === 'fixed' ? '✓ ' : ''
+  return <span className={`lgv-pill lgv-pill--${kind}`}>{mark && <span aria-hidden="true">{mark}</span>}{kind === 'same' ? 'No change' : changeLabel(change)}</span>
 }
 
 function RuleList({ rules, link }: { rules: ProgressRule[]; link: (over: Record<string, string | undefined>) => string }) {

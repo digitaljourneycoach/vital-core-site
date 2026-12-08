@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { PagesWithTiles, RecentCounts } from '@/components/progress'
 import { Honest, SeverityTag } from '@/components/results'
 import { dataUrl, getCouncil, getCouncilProgress, getDirectory } from '@/lib/data'
-import { COUNCIL_TYPE_LABELS, SEVERITIES, SEVERITY_LABELS, agoText, dateAtText, fmt, isHostname, pdfProblems, typeText, whenText } from '@/lib/model'
+import { COUNCIL_TYPE_LABELS, SEVERITIES, SEVERITY_LABELS, agoText, dateAtText, fmt, isHostname, mostOften, pdfProblems, typeText, wcagText, whenText } from '@/lib/model'
 
 type Props = { params: Promise<{ hostname: string }> }
 
@@ -74,16 +74,26 @@ export default async function Council({ params }: Props) {
           {progress.rules.length === 0 ? (
             <p>No issues found by automated checks so far.</p>
           ) : (
-            progress.rules.slice(0, 5).map((r, i) => (
-              <div className="lgv-finding" key={r.rule}>
-                <span className="lgv-finding__n">{i + 1}</span>
-                <div>
-                  <h3>{r.help || r.rule}</h3>
-                  {r.impact && <div className="lgv-finding__tags"><SeverityTag severity={r.impact} /></div>}
-                  <p className="lgv-finding__meta">On {fmt(r.pages)} of {fmt(progress.pages)} pages checked</p>
-                </div>
-              </div>
-            ))
+            <div className="lgv-share">
+              {mostOften(progress.rules).map((r) => {
+                const share = progress.pages ? Math.round((100 * r.pages) / progress.pages) : 0
+                return (
+                  <div className="lgv-share__row" key={r.rule}>
+                    <div>
+                      <h3>{r.help || r.rule}</h3>
+                      <div className="lgv-finding__tags">
+                        {r.impact && <SeverityTag severity={r.impact} />}
+                        <span className="lgv-share__wcag">{wcagText(r.tags)}</span>
+                      </div>
+                    </div>
+                    <div className="lgv-share__bar" aria-hidden="true">
+                      <i className={r.impact ? `lgv-sev--${r.impact}` : ''} style={{ width: `${Math.max(1, share)}%` }} />
+                    </div>
+                    <p className="lgv-share__n"><b>{share}%</b> {fmt(r.pages)} of {fmt(progress.pages)} pages</p>
+                  </div>
+                )
+              })}
+            </div>
           )}
 
           <h2>Most recent checks</h2>
