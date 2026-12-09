@@ -95,6 +95,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                 {c.status === 'approved' ? LEVELS[c.level] : c.status === 'pending' ? 'Waiting for us to check' : 'Not linked'}
               </p>
               {c.status === 'approved' && (
+                <p style={{ margin: '0 0 var(--space-2)' }}><Link className="lgv-link" href={`/account/${c.hostname}/drupal`}>Connect your Drupal site</Link></p>
+              )}
+              {c.status === 'approved' && (
                 <form action={chooseEmails}>
                   <input type="hidden" name="hostname" value={c.hostname} />
                   <fieldset style={{ border: 0, padding: 0 }}>

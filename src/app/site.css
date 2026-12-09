@@ -68,3 +68,4 @@ code.lgv-code{display:block;font-family:var(--font-mono);font-size:14px;line-hei
 .lgv-pill--first{color:var(--ink);border:1px dashed var(--ink)}
 .lgv-pill--same{color:var(--ink-muted);border:1px solid var(--line)}
 .lgv-columns{columns:16rem;column-gap:var(--space-5);padding-left:1.2em;margin-top:var(--space-3)}.lgv-columns li{break-inside:avoid;margin-bottom:4px}
+.lgv-visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

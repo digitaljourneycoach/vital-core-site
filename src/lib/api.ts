@@ -56,3 +56,24 @@ export async function canRead(user: User | null, hostname: string): Promise<bool
   if (isAdmin(user)) return true
   return mayRead(user.email, hostname)
 }
+
+export interface SiteKey {
+  id: number
+  hint: string
+  label: string
+  scopes: string[]
+  made_by: string
+  created: string
+  last_used: string | null
+}
+
+/** Site keys for the council's own Drupal site (the insight_vital module). */
+export async function siteKeys(
+  user: User,
+  hostname: string,
+  action: 'list' | 'make' | 'revoke' = 'list',
+  extra: { label?: string; id?: number } = {},
+): Promise<{ keys?: SiteKey[]; made?: { key: string; hint: string }; error?: string } | null> {
+  if (!user.email) return null
+  return post('site-keys', { email: user.email, hostname, action, ...extra, admin: isAdmin(user) })
+}
