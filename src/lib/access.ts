@@ -26,9 +26,9 @@ export const OPEN_PATHS = [
   '/signed-in-only',
 ]
 
-/** Sign-in routes, the brand files and icons: open whatever the stage, so the login can work. */
+/** Sign-in routes, the Drupal module API (it checks its own site key), the brand files and icons: open whatever the stage, so the login can work. */
 export function isAlwaysOpen(pathname: string): boolean {
-  return pathname.startsWith('/auth/') || pathname.startsWith('/brand/') || pathname === '/signed-in-only' || /^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(pathname)
+  return pathname.startsWith('/auth/') || pathname.startsWith('/api/drupal/') || pathname.startsWith('/brand/') || pathname === '/signed-in-only' || /^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(pathname)
 }
 
 export function isOpenPath(pathname: string, access: SiteAccess = 'signed-in'): boolean {

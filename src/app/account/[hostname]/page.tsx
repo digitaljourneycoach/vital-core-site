@@ -139,6 +139,7 @@ export default async function EveryPage({ params, searchParams }: Props) {
             Showing {fmt(shown.length)} of {fmt(pages.length)}.
             {shown.length < pages.length && <> <Link className="lgv-link" href={link({ all: '1' })}>Show all</Link>.</>}
             {' '}<a className="lgv-link" href={`${base}/pages.csv`} download>Download all pages as CSV</a>.
+            {' '}See these findings in Drupal: <Link className="lgv-link" href={`${base}/drupal`}>connect your Drupal site</Link>.
           </p>
 
           <h2>Issues across the site</h2>
