@@ -40,3 +40,16 @@ export function isOpenPath(pathname: string, access: SiteAccess = 'signed-in'): 
 export function siteIsPublic(env: Record<string, string | undefined> = process.env): boolean {
   return siteAccess(env) === 'public'
 }
+
+/**
+ * People who may read every council's full findings: ADMIN_EMAILS, a comma
+ * or space separated list. Only a verified email counts.
+ */
+export function adminEmails(raw: string | undefined = process.env.ADMIN_EMAILS): string[] {
+  return (raw ?? '').split(/[\s,]+/).map((e) => e.trim().toLowerCase()).filter((e) => e.includes('@'))
+}
+
+export function isAdmin(user: { email?: string; email_verified?: boolean } | null | undefined, raw?: string): boolean {
+  if (!user?.email || user.email_verified !== true) return false
+  return adminEmails(raw).includes(user.email.toLowerCase())
+}
