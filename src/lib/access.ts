@@ -37,6 +37,24 @@ export function isOpenPath(pathname: string, access: SiteAccess = 'signed-in'): 
   return OPEN_PATHS.includes(pathname)
 }
 
+/**
+ * Automated accessibility checks of this site may pass the launch lock with
+ * `x-site-check: <SITE_CHECK_TOKEN>`. It opens what a signed-out visitor
+ * would see once the site is public, never the account area, and does
+ * nothing while the token is unset or shorter than 32 characters.
+ */
+export const SITE_CHECK_HEADER = 'x-site-check'
+
+export function siteCheckAllowed(given: string | null | undefined, env: Record<string, string | undefined> = process.env): boolean {
+  const expected = (env.SITE_CHECK_TOKEN ?? '').trim()
+  if (expected.length < 32 || typeof given !== 'string') return false
+  const a = new TextEncoder().encode(given)
+  const b = new TextEncoder().encode(expected)
+  let diff = a.length ^ b.length
+  for (let i = 0; i < b.length; i++) diff |= (a[i] ?? 0) ^ b[i]
+  return diff === 0
+}
+
 export function siteIsPublic(env: Record<string, string | undefined> = process.env): boolean {
   return siteAccess(env) === 'public'
 }

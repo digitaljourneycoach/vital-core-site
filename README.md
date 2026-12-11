@@ -33,6 +33,11 @@ npm run build
 Without Auth0 settings nobody can sign in, and restricted pages point to
 `/signed-in-only`. Set `SITE_ACCESS=public` to see every page locally.
 
+Automated accessibility checks of the site itself can pass the launch lock
+with an `x-site-check` header that matches `SITE_CHECK_TOKEN` (32 characters
+or more). It shows them what a signed-out visitor will see at launch; the
+account area still needs a real sign-in.
+
 ## What is here
 
 | Path | What |

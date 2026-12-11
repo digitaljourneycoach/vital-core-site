@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { auth0 } from '@/lib/auth0'
-import { isOpenPath, siteAccess } from '@/lib/access'
+import { SITE_CHECK_HEADER, isOpenPath, siteAccess, siteCheckAllowed } from '@/lib/access'
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
@@ -15,6 +15,9 @@ export async function proxy(request: NextRequest) {
   const access = siteAccess()
   const needsAccount = pathname.startsWith('/account')
   if ((access === 'public' && !needsAccount) || isOpenPath(pathname, access)) {
+    return authResponse ?? NextResponse.next()
+  }
+  if (!needsAccount && siteCheckAllowed(request.headers.get(SITE_CHECK_HEADER))) {
     return authResponse ?? NextResponse.next()
   }
 
