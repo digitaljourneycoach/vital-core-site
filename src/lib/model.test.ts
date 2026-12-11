@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { changeText, cycleLabel, findCouncils, isHostname, pdfProblems, severe, type DirectoryRow } from './model.ts'
-import { isOpenPath, siteAccess, siteIsPublic } from './access.ts'
+import { isOpenPath, siteAccess, siteCheckAllowed, siteIsPublic } from './access.ts'
 
 const row = (name: string, hostname: string, council_type: DirectoryRow['council_type']): DirectoryRow => ({
   name, hostname, council_type, checked: false, cycle: null, access: 'not-scanned', pages_audited: 0, issue_types: null, change: null,
@@ -174,4 +174,14 @@ test('admins: a verified email on ADMIN_EMAILS, any case', async () => {
   assert.equal(isAdmin({ email: 'z@y.org', email_verified: true }, 'b@y.org'), false)
   assert.equal(isAdmin(null, 'b@y.org'), false)
   assert.equal(isAdmin({ email: 'b@y.org', email_verified: true }, ''), false)
+})
+
+test('the site check token opens the launch lock only when it is set, long enough and exact', () => {
+  const token = 'a'.repeat(40)
+  assert.equal(siteCheckAllowed(token, { SITE_CHECK_TOKEN: token }), true)
+  assert.equal(siteCheckAllowed(token + 'x', { SITE_CHECK_TOKEN: token }), false)
+  assert.equal(siteCheckAllowed('b'.repeat(40), { SITE_CHECK_TOKEN: token }), false)
+  assert.equal(siteCheckAllowed(null, { SITE_CHECK_TOKEN: token }), false)
+  assert.equal(siteCheckAllowed('', {}), false)
+  assert.equal(siteCheckAllowed('short', { SITE_CHECK_TOKEN: 'short' }), false)
 })
